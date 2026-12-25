@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cute Highlight Portfolio ✨</title>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --card: #ffffff;
+      --text: #2d2638;
+      --muted: #6f6580;
+      --pink: #ff8fb1;
+      --peach: #ffd6a5;
+      --mint: #b8f2e6;
+      --lavender: #d8ccff;
+      --yellow: #fff3a1;
+      --border: #2d2638;
+      --shadow: 6px 6px 0px #2d2638;
+      --shadow-sm: 4px 4px 0px #2d2638;
+      --radius: 22px;
+      --max: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--bg);
+      background-image: radial-gradient(#f2d9cb 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max), 92%);
+      margin-inline: auto;
+    }
+
+    /* Marker Highlight Effect */
+    .hl {
+      display: inline;
+      padding: 0.05em 0.3em;
+      border-radius: 8px;
+      background: linear-gradient(transparent 18%, var(--yellow) 18%, var(--yellow) 92%, transparent 92%);
+      font-weight: 800;
+    }
+
+    .hl-pink {
+      background: linear-gradient(transparent 20%, #ffd0e0 20%, #ffd0e0 92%, transparent 92%);
+    }
+
+    .hl-mint {
+      background: linear-gradient(transparent 20%, var(--mint) 20%, var(--mint) 92%, transparent 92%);
+    }
+
+    .hl-lav {
+      background: linear-gradient(transparent 20%, var(--lavender) 20%, var(--lavender) 92%, transparent 92%);
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-top: 12px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.65rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      list-style: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    /* CSS-only mobile menu */
+    #menu-toggle {
+      display: none;
+    }
+
+    .menu-btn {
+      display: none;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: var(--peach);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.2rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .sticker {
+      display: inline-block;
+      background: var(--mint);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 var(--border);
+      margin-bottom: 1.1rem;
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 52ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.78rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 2.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .btn-primary {
+      background: var(--pink);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+      transition: transform 0.25s ease;
+    }
+
+    .profile-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 26px;
+      border: 2.5px solid var(--border);
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--border);
+      img{
+        width: 100%;
+        height: 87%;
+        border-radius: 25px;
+        margin-bottom: auto;
+      }
+    }
+    
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .stat-pill {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 0.65rem 0.8rem;
+      text-align: center;
+      background: var(--yellow);
+    }
+
+    .stat-pill.lav {
+      background: var(--lavender);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    .stat-pill span {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.6rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1.6rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .skill-box {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .skill-box:nth-child(1) { background: #fff5f8; }
+    .skill-box:nth-child(2) { background: #f2fffb; }
+    .skill-box:nth-child(3) { background: #f5f2ff; }
+    .skill-box:nth-child(4) { background: #fffbeb; }
+
+    .skill-box h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.08rem;
+    }
+
+    .skill-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+    }
+
+    .card-badge {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--peach);
+    }
+
+    .card-badge.mint { background: var(--mint); }
+    .card-badge.lav { background: var(--lavender); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1.8px solid var(--border);
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 2rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      background: #fffdf0;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 0 3rem;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        transform: rotate(0deg);
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .nav {
+        position: relative;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--card);
+        border: 2.5px solid var(--border);
+        border-radius: 20px;
+        padding: 0.75rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 0.65rem 1rem;
+      }
+
+      #menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav">
+      <a class="brand" href="#">✨ CHHENG<span>.dev</span></a>
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="menu-btn">Menu</label>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Say Hi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="hero container">
+      <div>
+        <span class="sticker">🍓 Open for cute & creative projects!</span>
+        <h1>
+          Hi! I build <span class="hl">bright</span>, <span class="hl hl-pink">friendly</span> &amp; <span class="hl hl-mint">useful</span> web pages.
+        </h1>
+        <p>
+          Welcome to my cozy corner of the internet. I love turning ideas into
+          clean HTML &amp; CSS designs, fun mini-apps, and handy everyday tools.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">See My Work ✨</a>
+          <a class="btn btn-secondary" href="#contact">Say Hello 💌</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="avatar"><img src="../Pic.jpg" alt=""></div>
+        <h2>Chheng Developer</h2>
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          Front-End Builder &amp; <span class="hl hl-lav">Creative Coder</span>
+        </p>
+        <div class="mini-stats">
+          <div class="stat-pill">
+            <strong>0+ yrs</strong>
+            <span>Making UI</span>
+          </div>
+          <div class="stat-pill lav">
+            <strong>12+</strong>
+            <span>Fun Projects</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="skills" class="container">
+      <div class="section-head">
+        <h2>My <span class="hl hl-pink">Toolkit</span></h2>
+        <p>Things I enjoy building and learning every day.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-box">
+          <h3>🎨 Web &amp; UI</h3>
+          <p>Semantic HTML5, CSS Grid, Flexbox, cute animations, responsive layouts.</p>
+        </article>
+        <article class="skill-box">
+          <h3>💻 Coding</h3>
+          <p>C/C++, Java, Python, C#, OOP, and neat data structures.</p>
+        </article>
+        <article class="skill-box">
+          <h3>🗂️ Data &amp; Networks</h3>
+          <p>SQL design, normalization, VLANs, subnetting, and routing basics.</p>
+        </article>
+        <article class="skill-box">
+          <h3>🤖 Hardware &amp; Media</h3>
+          <p>DIY Bluetooth projects, serial control, and clean visual graphics.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head">
+        <h2>Featured <span class="hl hl-mint">Highlights</span></h2>
+        <p>A few favorite builds — swap in your own links and screenshots!</p>
+      </div>
+      <div class="projects-grid">
+        <article class="card">
+          <span class="card-badge">⭐ Featured</span>
+          <h3>Pastel Landing Kit</h3>
+          <p>A playful multi-section landing page with marker highlights and bouncy buttons.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS Grid</span>
+            <span class="tag">Cute UI</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-badge mint">🛠️ Hardware</span>
+          <h3>Bluetooth RC Car</h3>
+          <p>Remote-controlled car firmware with serial command parsing and mobile steering.</p>
+          <div class="tags">
+            <span class="tag">C/C++</span>
+            <span class="tag">Bluetooth</span>
+            <span class="tag">DIY</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card-badge lav">📌 Desktop</span>
+          <h3>Staff Directory App</h3>
+          <p>Clean searchable staff manager with sidebar navigation and add-record dialogs.</p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">UI</span>
+            <span class="tag">CRUD</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="section-head">
+        <h2>Let's <span class="hl">Connect!</span></h2>
+        <p>Drop a quick note — friendly collaborations always welcome.</p>
+      </div>
+      <div class="contact-card">
+        <div>
+          <h3>Have a fun idea?</h3>
+          <p style="color: var(--muted); margin-top: 0.5rem;">
+            Send a message about web pages, UI mockups, or cool side projects.
+          </p>
+        </div>
+        <form action="mailto:you@example.com" method="post" enctype="text/plain">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Your email" required />
+          <textarea name="message" rows="4" placeholder="Write something nice..." required></textarea>
+          <button class="btn btn-primary" type="submit">Send Message 💌</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Made with 💖 &amp; pure HTML + CSS • 2026</div>
+  </footer>
+</body>
+</html>
